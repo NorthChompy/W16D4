@@ -1,0 +1,8 @@
+1 Domanda: Descrivere brevemente il ruolo di dbt all'interno di una pipeline dati
+
+- Risposta: dbt (Data Build Tool) si occupa di trasformazione dei dati all'interno di una pipeline (percorso dati). Organizza, pulisce e trasforma i dati attraverso modelli SQL e può usare controlloli di qualità sulle varie tabelle. Cosi facendo prepara i dati per essere utilizzati in analisi e visulazziazione, come esempeio Power Bi
+
+
+4 Domanda: Descrivere come dbt permette di organizzare e riutilizzare le traformazioni 
+
+- Risposta: dbt organizza e trasforma attraverso modello sql separati, dedicati a una tabello o trasformazione. Questi modelli possono essere richiamati da altri modelli tramite la funzione ref() (come blocchi di codice), evitando di riscrivere più volte. Cosi rimane semplice da gestire e aggiornato.

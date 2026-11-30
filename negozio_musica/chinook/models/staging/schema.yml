@@ -1,0 +1,121 @@
+version: 2
+
+models:
+  - name: staging_album
+    columns:
+      - name: album_id
+        tests: [unique, not_null]
+      - name: artist_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('staging_artist')
+                field: artist_id
+
+  - name: staging_artist
+    columns:
+      - name: artist_id
+        tests: [unique, not_null]
+
+  - name: staging_customer
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: support_rep_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('staging_employee')
+                field: employee_id
+
+  - name: staging_employee
+    columns:
+      - name: employee_id
+        tests: [unique, not_null]
+      - name: reports_to
+        tests:
+          - relationships:
+              arguments:
+                to: ref('staging_employee')
+                field: employee_id
+
+  - name: staging_genre
+    columns:
+      - name: genre_id
+        tests: [unique, not_null]
+
+  - name: staging_invoice
+    columns:
+      - name: invoice_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('staging_customer')
+                field: customer_id
+
+  - name: staging_invoice_line
+    columns:
+      - name: invoice_line_id
+        tests: [unique, not_null]
+      - name: invoice_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('staging_invoice')
+                field: invoice_id
+      - name: track_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('staging_track')
+                field: track_id
+
+  - name: staging_media_type
+    columns:
+      - name: media_type_id
+        tests: [unique, not_null]
+
+  - name: staging_playlist
+    columns:
+      - name: playlist_id
+        tests: [unique, not_null]
+
+  - name: staging_playlist_track
+    columns:
+      - name: playlist_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('staging_playlist')
+                field: playlist_id
+      - name: track_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('staging_track')
+                field: track_id
+
+  - name: staging_track
+    columns:
+      - name: track_id
+        tests: [unique, not_null]
+      - name: album_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('staging_album')
+                field: album_id
+      - name: media_type_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('staging_media_type')
+                field: media_type_id
+      - name: genre_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('staging_genre')
+                field: genre_id

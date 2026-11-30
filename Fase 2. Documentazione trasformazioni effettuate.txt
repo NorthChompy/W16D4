@@ -1,0 +1,25 @@
+Non era specificato se rimuovere le tabelle o meno, forse dall'esercizio 1 bisognava tenere solo quelle utili all'analisi. In questo caso ho deciso di rimuovere quelle che non mi servivano in base alla traccia. (Employee, playlist, playlist_track e media_type)
+
+1. Tabella album: Nulla da cambiare, mi aveva dato da pensare la colonna artist_id. Ma giustamente un arista può avere più album.
+
+2. Tabella artist: Nulla da cambiare 
+
+3. Tabella customer: Ho iniziato facendo il merge di first_name e last_name, rinominando la colonna. Poi sono andato a rimuovere le colonne company, address, support_rep_id, postal_code, phone, fax, email e state. Non erano utili per l'analisi. State ho voluto rimuoverla principalmente perché avevo già city e country, al suo intero aveva anche dei valori null.
+
+4. Tabella genre: Nulla da cambiare
+
+5. Tabella invoice: Qui rimuovo le colonne billing_address, billing_state e billing_postal_code. Poi ho convertito total in decimale fisso. Infine, ho convertito in data senza l'orario di invoice_date.
+
+6. Tabella invoice_line: Ho cambiato solo la colonna unit_price in numero decimale fisso. 
+
+7. Tabella track: Ho rimosso composer, media type_id (avendo tolto la tabella) e bytes. Colonna unit_price cambiata in numero decimale fisso. Invece per la colonna milliseconds ho deciso di trasformarla in minuti (per leggibilità) tramite formula (in seguito rimossa millisecond). Ho creato la colonna play_time (min)
+
+Per quanto riguarda null, valori univoci o duplicati non ho riscontrato problemi (la correzione automatica è stata applicata bene)
+
+Nel fare lo schema a stella, mi sono accorto di non aver fatto alcun merge. (mi ero totalmente dimenticato)
+
+8. Ho iniziato facendo il merge da stagin_track (tabella fatti) con stagin_album (tabella dimensionale) e ho creato merge_track. Poi di merge_track con staging_genre. in fine per merge_track con staging_artist. 
+
+9. Merge di staging_invoice_line (tabella fatti) con staging_invoice, qui ho inizato a confodermi tantissimo con i merge. Inizialmente avevo portato anche total ma giustamente con il merge viene duplicato e ho dovuto lasciarlo fuori (probabilmente tramite dax lo sistemo) 
+
+Accorgimento finale mentre collegavo le tabelle, entrambi i merge avevano unit_price. Per non fare confusione ho cambiato la colonna di merge_track in list_price

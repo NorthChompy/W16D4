@@ -1,0 +1,38 @@
+Da ricordare: Trovare le migliori domande e saperle spiegare
+              Formule con la x quando devo calcolare riga per riga, altrimenti normali 
+              
+
+Area vendite, tabella merge_invoice_line: Quanto ho fatturato? userei: SUMX() di quantity * unit_price 
+                                          Quanti ordini diversi ho ricevuto? userei: DISTINCTCOUNT() di invoice_id
+                                          Quanti brani musicali ho venduto? userei: SUM() di quantity 
+                                          Qual è il prezzo medio di vendita? userei: AVERAGE() di unit_price  
+
+(Per average() non era ottimizzata come risposta, perché le avevo fatte tutte assieme senza usare il total_revenue e total_traks_sold che dava un numero accurato)
+corretto: divide() di total_revenue / total_traks_sold
+
+
+Area prodotti, tabella merge_track: Quanti brani diversi ho?  userei: DISTINCTCOUNT() di track_id
+                                    Quanti generi musicali ho? userei: DISTINCTCOUNT() di genre_name
+                                    Quanti artisti diversi? userei: DISTINCTCOUNT() di artist_name                                                           
+                                    Qual è la media dei brani? userei: AVERAGE() di play_time
+                                    Qual è il prezzo medio dei brani? userei: AVERAGE() di list_price
+                                    Quanto contribuisce ogni genere al fatturato totale? userei DIVIDE() per il rapporto di total_revenue,  calculate lo ricalcola cambiando i filtri e ALL per togliere il filtro di genere cosi ho il totale (questa è stata abbastanza complicata per calculate)
+ 
+Per questo ho avuto qualche problema a pormi delle domande in base alla colonne disponibili.
+Anche qui inizialmente ho usato average, ma avendo la quantità dall'altra tabella ho iniziato a capire il funzionamento (tipo mattoncini lego)
+Correzione domanda: Quanto varrebbe la vendita al prezzo di catalogo? userei: SUMX() di merge_invoice_line[quantity] * merge_track[list_price]
+Aggiunta di calculate 
+
+Area clienti, tabella staging_customer: Quanti clienti hanno comprato? DISTINCTCOUNT() di customer_id
+                                        Quanto spende in media un cliente? DIVIDE() di merge_invoice_line[total_revenue], total_cusomer
+                                        Quanti ordini fa in media un cliente? DIVIDE() di merge_invoice_line[total_revenue], total_customer
+                                        Quali paesi hanno i miei clienti? DISTINCTCOUNT() di country
+
+
+
+
+Area temporale, tabella calendario: Qual è il fatturato dell'anno precedente? userei: calculate() numero diverso e sameperidolastyear()
+                                    Qual è il fatturato del mese precedente? userei: calculate() numero diverso e previousmoneth()
+                                    Il fatturato sta crescendo o calando rispetto all'anno scorso? userei: VAR per i nomi, RETURN mi resituisce il risultato e DIVIDE() per calcolare
+
+mi sono scordato completamente della variabile DAX

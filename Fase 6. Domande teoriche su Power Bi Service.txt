@@ -1,0 +1,19 @@
+1. Domanda: Che cos'è Power BI Service e quale differenza esiste rispetto a Power Bi Desktop? 
+
+Risposta: Power Bi Servi è il cloud di Miscrosft, per condividere report e dashboard. Mentre Power Bi Desktop, è l'applicazione per connessione dati, trasformazioni in power query, DAX e visual. 
+
+2. Che cos'è un Workspace? 
+ 
+Risposta: Un workspace è un ambiente di lavoro nel service, che raccoglie report, dashboard, modelli semantici. Serve a organizzare i contenuti e a assegnare le varie mansioni. 
+
+3. Che cosa succede quando si pubblica un file PBIX? 
+
+Risposta: Il processo converte il file locale in due parti separate. Uno è il modello semantico (dataset, relazioni, dax) e l'altro il report.
+
+4. Qual è la differenza tra import e DirectQueary? 
+
+Riposta: Con import i dati sono copiati nel modello, si usa principalmente nella maggior parte dei casi. DireQuery i dati restano alla sorgente, quando i dait sono tanti o serve un aggiornamento costante. 
+
+5. Quali sono le principali modalità di condivisione di un report? 
+
+Risposta: Condividerlo con persone o team di lavoro esempio, avere ruoli designati (workspace), pubblicazione nel web, uso in altre applicazioni, esportazione. 
